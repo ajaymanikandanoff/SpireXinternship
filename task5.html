@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Page</title>
+
+<style>
+    body {
+        background-color: lavender;
+        color: darkslateblue;
+    }
+
+    h1 {
+        color: purple;
+    }
+
+    h2 {
+        color: darkmagenta;
+    }
+
+    p {
+        color: darkslategray;
+        font-size: 18px;
+    }
+
+    label {
+        color: navy;
+    }
+
+    input, select {
+        background-color: white;
+        color: black;
+        padding: 8px;
+        border: 1px solid purple;
+    }
+
+    button {
+        background-color: purple;
+        color: white;
+        padding: 10px 20px;
+        border: 2px solid purple;
+    }
+
+    button:hover {
+        background-color: darkmagenta;
+    }
+
+</style>
+
+ 
+</head>
+
+<body>
+
+    <h1>Welcome to Student Registration</h1>
+
+    <p>Please complete the form to register.</p>
+
+    <form id="registerForm">
+
+        <label>Full Name:</label><br>
+        <input type="text" id="name" placeholder="Your name">
+        <br><br>
+
+        <label>Email Address:</label><br>
+        <input type="email" id="email" placeholder="Your email">
+        <br><br>
+
+        <label>Your Age:</label><br>
+        <input type="number" id="age" placeholder="Your age">
+        <br><br>
+
+        <label>Select Your Course:</label><br>
+        <select id="course">
+            <option value="">Choose a course</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Data Science">Data Science</option>
+        </select>
+
+        <br><br>
+
+        <label>Create Password:</label><br>
+        <input type="password" id="password" placeholder="Enter password">
+        <br><br>
+
+        <button type="submit">Submit Registration</button>
+
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        document.getElementById("registerForm").onsubmit = function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let age = document.getElementById("age").value;
+            let course = document.getElementById("course").value;
+            let password = document.getElementById("password").value;
+
+            let result = document.getElementById("result");
+
+            if (name == "" || email == "" || age == "" ||
+                course == "" || password == "") {
+
+                result.innerHTML = "Please complete all fields.";
+                result.style.color = "red";
+
+            }
+
+            else if (!email.includes("@") || !email.includes(".")) {
+
+                result.innerHTML = "Enter a valid email address.";
+                result.style.color = "red";
+
+            }
+
+            else if (age <= 0 || age > 120) {
+
+                result.innerHTML = "Please enter a valid age.";
+                result.style.color = "red";
+
+            }
+
+            else if (password.length < 6) {
+
+                result.innerHTML = "Password should contain at least 6 characters.";
+                result.style.color = "red";
+
+            }
+
+            else {
+
+                result.innerHTML = "Registration Successful! Welcome, " + name;
+                result.style.color = "green";
+
+                document.getElementById("registerForm").reset();
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>
