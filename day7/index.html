@@ -1,8 +1,8 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>My To-Do List</title>
+
     <style>
         body {
             font-family: Arial;
@@ -20,16 +20,34 @@
 
         input {
             padding: 10px;
-            width: 65%;
+            width: 60%;
         }
 
         button {
             padding: 10px;
+            margin: 5px;
             cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #addButton {
+            background-color: blue;
+            color: white;
+        }
+
+        .completeButton {
+            background-color: green;
+            color: white;
+        }
+
+        .deleteButton {
+            background-color: red;
+            color: white;
         }
 
         li {
-            margin: 15px;
+            margin: 15px 0;
             text-align: left;
         }
 
@@ -39,9 +57,11 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
+
         <h2>My To-Do List</h2>
 
         <input type="text" id="taskInput" placeholder="Enter a task">
@@ -52,10 +72,12 @@
 
         <ul id="taskList"></ul>
 
-        <p id="total"></p>
+        <p id="total">Total Tasks: 0</p>
+
     </div>
 
     <script>
+
         let input = document.getElementById("taskInput");
         let button = document.getElementById("addButton");
         let list = document.getElementById("taskList");
@@ -71,6 +93,7 @@
         });
 
         function addTask() {
+
             let task = input.value.trim();
 
             if (task === "") {
@@ -81,31 +104,50 @@
             message.innerText = "";
 
             let li = document.createElement("li");
-            li.innerText = task;
 
-            li.addEventListener("click", function() {
-                li.classList.toggle("completed");
+            let taskName = document.createElement("span");
+            taskName.innerText = task;
+
+            let completeButton = document.createElement("button");
+            completeButton.innerText = "Complete";
+            completeButton.className = "completeButton";
+
+            completeButton.addEventListener("click", function() {
+
+                taskName.classList.toggle("completed");
+
+                if (taskName.classList.contains("completed")) {
+                    completeButton.innerText = "Undo";
+                } else {
+                    completeButton.innerText = "Complete";
+                }
+
             });
 
             let deleteButton = document.createElement("button");
             deleteButton.innerText = "Delete";
+            deleteButton.className = "deleteButton";
 
-            deleteButton.addEventListener("click", function(event) {
-                event.stopPropagation();
+            deleteButton.addEventListener("click", function() {
                 li.remove();
                 updateTotal();
             });
 
+            li.appendChild(taskName);
+            li.appendChild(completeButton);
             li.appendChild(deleteButton);
+
             list.appendChild(li);
 
             input.value = "";
+
             updateTotal();
         }
 
         function updateTotal() {
             total.innerText = "Total Tasks: " + list.children.length;
         }
+
     </script>
 
 </body>
