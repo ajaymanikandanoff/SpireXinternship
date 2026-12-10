@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f3f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+        }
+
+        .total-box {
+            background-color: #252b48;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .total-box h2 {
+            margin: 10px;
+            font-size: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #addButton {
+            width: 100%;
+            background-color: #4055d6;
+            color: white;
+            font-size: 16px;
+        }
+
+        #addButton:hover {
+            background-color: #293da9;
+        }
+
+        #message {
+            color: red;
+            text-align: center;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .expense-details {
+            flex: 1;
+        }
+
+        .expense-details p {
+            margin: 5px 0;
+            color: gray;
+            font-size: 13px;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .deleteButton {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        .deleteButton:hover {
+            background-color: #d93636;
+        }
+
+        #expenseList {
+            padding: 0;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+            padding: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+
+            .expense-item {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Expense Tracker</h1>
+
+        <p class="subtitle">Manage your daily expenses easily</p>
+
+        <div class="total-box">
+            <p>Total Expenses</p>
+            <h2 id="total">₹0.00</h2>
+        </div>
+
+        <h3>Add New Expense</h3>
+
+        <div class="form-group">
+            <label>Expense Name</label>
+            <input type="text" id="expenseName"
+                placeholder="Example: Food, Travel">
+        </div>
+
+        <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="expenseAmount"
+                placeholder="Enter amount">
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select id="category">
+                <option value="">Select Category</option>
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Education</option>
+                <option>Entertainment</option>
+                <option>Others</option>
+            </select>
+        </div>
+
+        <button id="addButton">+ Add Expense</button>
+
+        <p id="message"></p>
+
+        <h3>Recent Expenses</h3>
+
+        <ul id="expenseList">
+            <li class="empty">No expenses added yet.</li>
+        </ul>
+
+    </div>
+
+    <script>
+
+        let nameInput = document.getElementById("expenseName");
+        let amountInput = document.getElementById("expenseAmount");
+        let categoryInput = document.getElementById("category");
+
+        let addButton = document.getElementById("addButton");
+        let expenseList = document.getElementById("expenseList");
+        let total = document.getElementById("total");
+        let message = document.getElementById("message");
+
+        let totalAmount = 0;
+
+        addButton.addEventListener("click", addExpense);
+
+        function addExpense() {
+
+            let name = nameInput.value.trim();
+            let amount = Number(amountInput.value);
+            let category = categoryInput.value;
+
+            if (name === "" || amountInput.value === "" ||
+                !Number.isFinite(amount) || amount <= 0 ||
+                category === "") {
+
+                message.innerText = "Please fill all the details correctly!";
+                return;
+            }
+
+            message.innerText = "";
+
+            let emptyMessage = expenseList.querySelector(".empty");
+
+            if (emptyMessage) {
+                emptyMessage.remove();
+            }
+
+            let li = document.createElement("li");
+            li.className = "expense-item";
+
+            let details = document.createElement("div");
+            details.className = "expense-details";
+
+            let expenseName = document.createElement("strong");
+            expenseName.innerText = name;
+
+            let expenseCategory = document.createElement("p");
+            expenseCategory.innerText = category;
+
+            let expenseAmount = document.createElement("span");
+            expenseAmount.className = "amount";
+            expenseAmount.innerText = "₹" + amount.toFixed(2);
+
+            let deleteButton = document.createElement("button");
+            deleteButton.innerText = "Delete";
+            deleteButton.className = "deleteButton";
+
+            details.appendChild(expenseName);
+            details.appendChild(expenseCategory);
+
+            li.appendChild(details);
+            li.appendChild(expenseAmount);
+            li.appendChild(deleteButton);
+
+            expenseList.appendChild(li);
+
+            totalAmount += amount;
+
+            updateTotal();
+
+            nameInput.value = "";
+            amountInput.value = "";
+            categoryInput.value = "";
+
+            deleteButton.addEventListener("click", function() {
+
+                totalAmount -= amount;
+
+                li.remove();
+
+                updateTotal();
+
+                if (expenseList.children.length === 0) {
+                    let empty = document.createElement("li");
+                    empty.className = "empty";
+                    empty.innerText = "No expenses added yet.";
+                    expenseList.appendChild(empty);
+                }
+
+            });
+
+        }
+
+        function updateTotal() {
+
+            total.innerText = "₹" + totalAmount.toFixed(2);
+
+        }
+
+    </script>
+
+</body>
+</html>
