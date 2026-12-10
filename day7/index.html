@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do List</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 65%;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        li {
+            margin: 15px;
+            text-align: left;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter a task">
+
+        <button id="addButton">Add Task</button>
+
+        <p id="message"></p>
+
+        <ul id="taskList"></ul>
+
+        <p id="total"></p>
+    </div>
+
+    <script>
+        let input = document.getElementById("taskInput");
+        let button = document.getElementById("addButton");
+        let list = document.getElementById("taskList");
+        let message = document.getElementById("message");
+        let total = document.getElementById("total");
+
+        button.addEventListener("click", addTask);
+
+        input.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+
+        function addTask() {
+            let task = input.value.trim();
+
+            if (task === "") {
+                message.innerText = "Please enter a task!";
+                return;
+            }
+
+            message.innerText = "";
+
+            let li = document.createElement("li");
+            li.innerText = task;
+
+            li.addEventListener("click", function() {
+                li.classList.toggle("completed");
+            });
+
+            let deleteButton = document.createElement("button");
+            deleteButton.innerText = "Delete";
+
+            deleteButton.addEventListener("click", function(event) {
+                event.stopPropagation();
+                li.remove();
+                updateTotal();
+            });
+
+            li.appendChild(deleteButton);
+            list.appendChild(li);
+
+            input.value = "";
+            updateTotal();
+        }
+
+        function updateTotal() {
+            total.innerText = "Total Tasks: " + list.children.length;
+        }
+    </script>
+
+</body>
+</html>
