@@ -1,296 +1,230 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Expense Tracker</title>
+    <title>My Quiz App</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f1f3f8;
+            background-color: #e8eef5;
             margin: 0;
             padding: 20px;
         }
 
-        .container {
-            max-width: 650px;
-            margin: 30px auto;
+        .quiz-container {
             background-color: white;
+            max-width: 600px;
+            margin: 30px auto;
             padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
         }
 
         h1 {
             text-align: center;
-            color: #222;
+            color: #263c60;
         }
 
-        .subtitle {
+        .description {
             text-align: center;
             color: gray;
         }
 
-        .total-box {
-            background-color: #252b48;
-            color: white;
-            padding: 25px;
-            border-radius: 10px;
-            text-align: center;
-            margin: 25px 0;
+        .question {
+            background-color: #f2f5f9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
         }
 
-        .total-box h2 {
-            margin: 10px;
-            font-size: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
+        .question h3 {
+            font-size: 17px;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        button {
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
+            padding: 8px;
             cursor: pointer;
         }
 
-        #addButton {
-            width: 100%;
-            background-color: #4055d6;
+        label:hover {
+            background-color: #dce7f5;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #263c60;
             color: white;
-            font-size: 16px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
         }
 
-        #addButton:hover {
-            background-color: #293da9;
+        button:hover {
+            background-color: #42699f;
         }
 
-        #message {
-            color: red;
+        #result {
             text-align: center;
+            margin-top: 20px;
         }
 
-        .expense-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 15px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .expense-details {
-            flex: 1;
-        }
-
-        .expense-details p {
-            margin: 5px 0;
-            color: gray;
-            font-size: 13px;
-        }
-
-        .amount {
-            font-weight: bold;
-            color: #222;
-        }
-
-        .deleteButton {
-            background-color: #ff4d4d;
-            color: white;
-        }
-
-        .deleteButton:hover {
-            background-color: #d93636;
-        }
-
-        #expenseList {
-            padding: 0;
-        }
-
-        .empty {
-            text-align: center;
-            color: gray;
-            padding: 20px;
-        }
-
-        @media (max-width: 500px) {
-            .container {
+        @media (max-width: 600px) {
+            .quiz-container {
                 padding: 15px;
             }
 
-            .expense-item {
-                flex-wrap: wrap;
+            .question h3 {
+                font-size: 15px;
             }
         }
-
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="quiz-container">
 
-        <h1>Expense Tracker</h1>
+        <h1>My Quiz App</h1>
+        <p class="description">Test Your Knowledge!</p>
 
-        <p class="subtitle">Manage your daily expenses easily</p>
+        <form id="quizForm">
 
-        <div class="total-box">
-            <p>Total Expenses</p>
-            <h2 id="total">₹0.00</h2>
-        </div>
+            <div class="question">
+                <h3>1. Which language is used to style a webpage?</h3>
 
-        <h3>Add New Expense</h3>
+                <label><input type="radio" name="q1" value="HTML"> HTML</label>
+                <label><input type="radio" name="q1" value="CSS"> CSS</label>
+                <label><input type="radio" name="q1" value="Python"> Python</label>
+            </div>
 
-        <div class="form-group">
-            <label>Expense Name</label>
-            <input type="text" id="expenseName"
-                placeholder="Example: Food, Travel">
-        </div>
+            <div class="question">
+                <h3>2. Which language creates webpage structure?</h3>
 
-        <div class="form-group">
-            <label>Amount (₹)</label>
-            <input type="number" id="expenseAmount"
-                placeholder="Enter amount">
-        </div>
+                <label><input type="radio" name="q2" value="HTML"> HTML</label>
+                <label><input type="radio" name="q2" value="CSS"> CSS</label>
+                <label><input type="radio" name="q2" value="Java"> Java</label>
+            </div>
 
-        <div class="form-group">
-            <label>Category</label>
-            <select id="category">
-                <option value="">Select Category</option>
-                <option>Food</option>
-                <option>Travel</option>
-                <option>Shopping</option>
-                <option>Education</option>
-                <option>Entertainment</option>
-                <option>Others</option>
-            </select>
-        </div>
+            <div class="question">
+                <h3>3. Which language adds interactivity?</h3>
 
-        <button id="addButton">+ Add Expense</button>
+                <label><input type="radio" name="q3" value="JavaScript"> JavaScript</label>
+                <label><input type="radio" name="q3" value="HTML"> HTML</label>
+                <label><input type="radio" name="q3" value="CSS"> CSS</label>
+            </div>
 
-        <p id="message"></p>
+            <div class="question">
+                <h3>4. Which tag is used to add an image?</h3>
 
-        <h3>Recent Expenses</h3>
+                <label><input type="radio" name="q4" value="p"> &lt;p&gt;</label>
+                <label><input type="radio" name="q4" value="img"> &lt;img&gt;</label>
+                <label><input type="radio" name="q4" value="h1"> &lt;h1&gt;</label>
+            </div>
 
-        <ul id="expenseList">
-            <li class="empty">No expenses added yet.</li>
-        </ul>
+            <div class="question">
+                <h3>5. Which tag creates a hyperlink?</h3>
+
+                <label><input type="radio" name="q5" value="a"> &lt;a&gt;</label>
+                <label><input type="radio" name="q5" value="div"> &lt;div&gt;</label>
+                <label><input type="radio" name="q5" value="img"> &lt;img&gt;</label>
+            </div>
+
+            <button type="button" onclick="checkAnswers()">
+                Submit Quiz
+            </button>
+
+            <button type="button" onclick="restartQuiz()" id="restartBtn" style="display:none;">
+                Restart Quiz
+            </button>
+
+        </form>
+
+        <h2 id="result"></h2>
 
     </div>
 
     <script>
 
-        let nameInput = document.getElementById("expenseName");
-        let amountInput = document.getElementById("expenseAmount");
-        let categoryInput = document.getElementById("category");
+        function checkAnswers() {
 
-        let addButton = document.getElementById("addButton");
-        let expenseList = document.getElementById("expenseList");
-        let total = document.getElementById("total");
-        let message = document.getElementById("message");
+            let answers = {
+                q1: "CSS",
+                q2: "HTML",
+                q3: "JavaScript",
+                q4: "img",
+                q5: "a"
+            };
 
-        let totalAmount = 0;
+            let score = 0;
+            let answered = 0;
 
-        addButton.addEventListener("click", addExpense);
+            for (let question in answers) {
 
-        function addExpense() {
+                let selected = document.querySelector(
+                    'input[name="' + question + '"]:checked'
+                );
 
-            let name = nameInput.value.trim();
-            let amount = Number(amountInput.value);
-            let category = categoryInput.value;
+                if (selected) {
 
-            if (name === "" || amountInput.value === "" ||
-                !Number.isFinite(amount) || amount <= 0 ||
-                category === "") {
+                    answered++;
 
-                message.innerText = "Please fill all the details correctly!";
+                    if (selected.value === answers[question]) {
+                        score++;
+                    }
+                }
+            }
+
+            if (answered === 0) {
+                document.getElementById("result").innerHTML =
+                    "Please select an answer!";
                 return;
             }
 
-            message.innerText = "";
-
-            let emptyMessage = expenseList.querySelector(".empty");
-
-            if (emptyMessage) {
-                emptyMessage.remove();
+            if (answered < 5) {
+                document.getElementById("result").innerHTML =
+                    "Please answer all 5 questions!";
+                return;
             }
 
-            let li = document.createElement("li");
-            li.className = "expense-item";
+            document.getElementById("result").innerHTML =
+                "Your Score: " + score + "/5";
 
-            let details = document.createElement("div");
-            details.className = "expense-details";
+            if (score >= 4) {
+                document.getElementById("result").innerHTML +=
+                    "<br>Excellent! Well Done!";
+            } else {
+                document.getElementById("result").innerHTML +=
+                    "<br>Good Try! Keep Practicing!";
+            }
 
-            let expenseName = document.createElement("strong");
-            expenseName.innerText = name;
+            document.getElementById("result").style.color = "green";
 
-            let expenseCategory = document.createElement("p");
-            expenseCategory.innerText = category;
-
-            let expenseAmount = document.createElement("span");
-            expenseAmount.className = "amount";
-            expenseAmount.innerText = "₹" + amount.toFixed(2);
-
-            let deleteButton = document.createElement("button");
-            deleteButton.innerText = "Delete";
-            deleteButton.className = "deleteButton";
-
-            details.appendChild(expenseName);
-            details.appendChild(expenseCategory);
-
-            li.appendChild(details);
-            li.appendChild(expenseAmount);
-            li.appendChild(deleteButton);
-
-            expenseList.appendChild(li);
-
-            totalAmount += amount;
-
-            updateTotal();
-
-            nameInput.value = "";
-            amountInput.value = "";
-            categoryInput.value = "";
-
-            deleteButton.addEventListener("click", function() {
-
-                totalAmount -= amount;
-
-                li.remove();
-
-                updateTotal();
-
-                if (expenseList.children.length === 0) {
-                    let empty = document.createElement("li");
-                    empty.className = "empty";
-                    empty.innerText = "No expenses added yet.";
-                    expenseList.appendChild(empty);
-                }
-
+            document.querySelectorAll("input").forEach(function(input) {
+                input.disabled = true;
             });
 
+            document.querySelector('button[onclick="checkAnswers()"]').style.display = "none";
+
+            document.getElementById("restartBtn").style.display = "inline-block";
         }
 
-        function updateTotal() {
+        function restartQuiz() {
 
-            total.innerText = "₹" + totalAmount.toFixed(2);
+            document.getElementById("quizForm").reset();
 
+            document.querySelectorAll("input").forEach(function(input) {
+                input.disabled = false;
+            });
+
+            document.getElementById("result").innerHTML = "";
+
+            document.querySelector('button[onclick="checkAnswers()"]').style.display = "inline-block";
+
+            document.getElementById("restartBtn").style.display = "none";
         }
 
     </script>
