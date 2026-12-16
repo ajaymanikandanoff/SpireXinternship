@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+
+        #bar {
+            height: 10px;
+            width: 0%;
+            background: red;
+            margin-top: 15px;
+        }
+
+
+.box {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    color: #333;
+}
+
+input {
+    padding: 12px;
+    width: 90%;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    margin: 15px 0;
+    outline: none;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: #667eea;
+}
+
+button {
+    padding: 11px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4c51bf;
+    transform: scale(1.05);
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#bar {
+    height: 10px;
+    width: 0%;
+    background: red;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+#password {
+    font-size: 14px;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Password Checker</h2>
+
+        <input type="password" id="password"
+        placeholder="Enter Password">
+
+        <button onclick="togglePassword()">Show/Hide</button>
+
+        <p id="message">Enter a password</p>
+
+        <div style="background: lightgray;">
+            <div id="bar"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+
+            let password = document.getElementById("password").value;
+            let message = document.getElementById("message");
+            let bar = document.getElementById("bar");
+
+            let score = 0;
+
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            if (password === "") {
+                message.innerHTML = "Enter a password";
+                bar.style.width = "0%";
+            }
+            else if (score <= 2) {
+                message.innerHTML = "Weak Password";
+                message.style.color = "red";
+                bar.style.width = "33%";
+                bar.style.background = "red";
+            }
+            else if (score <= 4) {
+                message.innerHTML = "Medium Password";
+                message.style.color = "orange";
+                bar.style.width = "66%";
+                bar.style.background = "orange";
+            }
+            else {
+                message.innerHTML = "Strong Password";
+                message.style.color = "green";
+                bar.style.width = "100%";
+                bar.style.background = "green";
+            }
+        }
+
+        function togglePassword() {
+            let password = document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+            }
+            else {
+                password.type = "password";
+            }
+        }
+
+        document.getElementById("password")
+        .addEventListener("input", checkPassword);
+
+    </script>
+
+</body>
+</html>
