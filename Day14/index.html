@@ -1,66 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock, Paper, Scissors Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="game-container">
-        <header class="game-header">
-            <span class="badge">Day 14 • Internship Task</span>
-            <h1>Rock, Paper, Scissors</h1>
-            <p class="subtitle">Choose your move and beat the computer!</p>
-        </header>
 
-        <section class="scoreboard" aria-label="Scoreboard">
-            <div class="score-card user-card">
-                <span class="score-label">You</span>
-                <span class="score-value" id="user-score">0</span>
-            </div>
-            <div class="vs-divider">VS</div>
-            <div class="score-card computer-card">
-                <span class="score-label">Computer</span>
-                <span class="score-value" id="computer-score">0</span>
-            </div>
-        </section>
+    <div class="game-box">
+        <h1>Rock, Paper, Scissors</h1>
+        <p>Choose an option to play against the computer:</p>
 
-        <section class="choices" aria-label="Choose your option">
-            <button type="button" class="choice-btn rock" data-choice="rock" aria-label="Rock">
-                <span class="emoji" aria-hidden="true">🪨</span>
-                <span class="label">Rock</span>
-            </button>
-            <button type="button" class="choice-btn paper" data-choice="paper" aria-label="Paper">
-                <span class="emoji" aria-hidden="true">📄</span>
-                <span class="label">Paper</span>
-            </button>
-            <button type="button" class="choice-btn scissors" data-choice="scissors" aria-label="Scissors">
-                <span class="emoji" aria-hidden="true">✂️</span>
-                <span class="label">Scissors</span>
-            </button>
-        </section>
+        <div class="buttons">
+            <button class="btn rock-btn" onclick="playGame('Rock')">🪨 Rock</button>
+            <button class="btn paper-btn" onclick="playGame('Paper')">📄 Paper</button>
+            <button class="btn scissors-btn" onclick="playGame('Scissors')">✂️ Scissors</button>
+        </div>
 
-        <section class="round-display" aria-live="polite">
-            <div class="picked-row">
-                <div class="picked-box">
-                    <span class="picked-title">Your Choice</span>
-                    <span class="picked-value" id="user-choice">—</span>
-                </div>
-                <div class="picked-box">
-                    <span class="picked-title">Computer's Choice</span>
-                    <span class="picked-value" id="computer-choice">—</span>
-                </div>
-            </div>
+        <div class="choices-box">
+            <p id="user-choice">Your Choice: -</p>
+            <p id="computer-choice">Computer Choice: -</p>
+        </div>
 
-            <div class="result-banner" id="result-banner">
-                <p class="result-status" id="result-status">Make your move!</p>
-                <p class="result-message" id="result-message">Pick Rock, Paper, or Scissors to start playing.</p>
-            </div>
-        </section>
+        <p id="result">Pick any option to start!</p>
 
-        <button type="button" class="restart-btn" id="restart-btn">Restart Game</button>
-    </main>
+        <div class="score-box">
+            <p>Your Score: <span id="user-score">0</span></p>
+            <p>Computer Score: <span id="computer-score">0</span></p>
+        </div>
+
+        <button class="restart-btn" onclick="restartGame()">Restart</button>
+    </div>
 
     <script src="script.js"></script>
 </body>
