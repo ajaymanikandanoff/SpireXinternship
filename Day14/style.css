@@ -1,0 +1,258 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    color: #1e293b;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 28px;
+    color: #1e1b4b;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.score-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+}
+
+.score-value {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.user-card .score-value {
+    color: #4f46e5;
+}
+
+.computer-card .score-value {
+    color: #db2777;
+}
+
+.vs-divider {
+    font-size: 13px;
+    font-weight: 800;
+    color: #94a3b8;
+    background: #e2e8f0;
+    padding: 6px 10px;
+    border-radius: 999px;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.choice-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 16px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+}
+
+.choice-btn .emoji {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.choice-btn.rock {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.choice-btn.paper {
+    background: linear-gradient(135deg, #06b6d4, #0284c7);
+}
+
+.choice-btn.scissors {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+}
+
+.choice-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 22px rgba(15, 23, 42, 0.2);
+}
+
+.choice-btn:active {
+    transform: translateY(0);
+}
+
+.round-display {
+    margin-bottom: 20px;
+}
+
+.picked-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.picked-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.picked-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.picked-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.result-banner {
+    background: #f1f5f9;
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.result-banner.win {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.result-banner.lose {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.result-banner.draw {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.result-status {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.result-message {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.restart-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.restart-btn:hover {
+    background: #0f172a;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 420px) {
+    .game-container {
+        padding: 22px 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .choices {
+        gap: 8px;
+    }
+
+    .choice-btn {
+        padding: 14px 6px;
+        font-size: 13px;
+    }
+
+    .choice-btn .emoji {
+        font-size: 28px;
+    }
+}
