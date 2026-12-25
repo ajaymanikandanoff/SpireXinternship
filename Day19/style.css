@@ -1,0 +1,255 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef3f8;
+    margin: 0;
+    padding: 30px 15px;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #ffffff;
+    max-width: 620px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a5f;
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.budget-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.budget-box label {
+    font-weight: bold;
+    color: #334155;
+    font-size: 14px;
+}
+
+.budget-box input {
+    width: 140px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.budget-box button {
+    padding: 8px 14px;
+    background-color: #0d9488;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.budget-box button:hover {
+    background-color: #0f766e;
+}
+
+.summary {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    flex: 1;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 10px;
+    text-align: center;
+}
+
+.summary-card span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.summary-card strong {
+    font-size: 17px;
+    color: #1e293b;
+}
+
+.form-box {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.form-box input,
+.form-box select {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.form-box input[type="text"] {
+    flex: 2;
+    min-width: 150px;
+}
+
+.form-box input[type="number"] {
+    flex: 1;
+    min-width: 100px;
+}
+
+.form-box select {
+    flex: 1;
+    min-width: 110px;
+}
+
+.add-btn {
+    padding: 10px 16px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background-color: #1d4ed8;
+}
+
+#errorMsg {
+    text-align: center;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 18px;
+    margin: 10px 0;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.list-header h3 {
+    color: #1e3a5f;
+    margin: 0;
+}
+
+.list-header select {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#expenseList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+
+.expense-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.expense-title {
+    font-weight: bold;
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.expense-cat {
+    font-size: 12px;
+    color: #475569;
+}
+
+.expense-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.expense-amount {
+    font-weight: bold;
+    color: #16a34a;
+    font-size: 15px;
+}
+
+.delete-btn {
+    padding: 6px 12px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
+
+#emptyMsg {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@media (max-width: 560px) {
+    .summary {
+        flex-direction: column;
+    }
+
+    .form-box {
+        flex-direction: column;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+}
